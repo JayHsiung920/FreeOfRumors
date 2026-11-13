@@ -1,0 +1,23 @@
+# 敏感設定，絕對不能進 image
+.env
+
+# Git 記錄不需要
+.git
+.gitignore
+
+# Python 快取
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+
+# 開發文件，不影響執行
+CLAUDE.md
+PROGRESS.md
+SPEC.md
+INTERFACE_SPEC.md
+
+# 測試與本地資料，不進 production image
+tests/
+data/

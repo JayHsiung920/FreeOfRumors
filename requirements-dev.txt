@@ -1,0 +1,12 @@
+# Dev-only dependencies (tests and scripts/). Kept out of requirements.txt so they are not baked
+# into the Cloud Run image. Install locally with:
+#     pip install -r requirements-dev.txt
+-r requirements.txt
+
+pytest==8.3.4
+pytest-asyncio==0.25.2
+
+# scripts/usage_stats.py: the Excel report, and greenlet, which SQLAlchemy's async layer needs but
+# only installs by itself on Linux and Windows (not on Apple Silicon Macs).
+xlsxwriter==3.2.9
+greenlet==3.5.6

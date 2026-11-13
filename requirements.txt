@@ -1,0 +1,30 @@
+# Web framework
+fastapi==0.115.9
+uvicorn==0.34.2
+
+# LINE Bot
+line-bot-sdk==3.17.1
+
+# Database
+sqlalchemy==2.0.40
+asyncpg==0.30.0
+pgvector==0.3.6
+cloud-sql-python-connector[asyncpg]==1.13.0
+
+# Environment
+python-dotenv==1.1.0
+
+# HTTP client & Web Scraping
+httpx==0.28.1
+beautifulsoup4==4.14.3
+yt-dlp==2025.9.5
+
+# GCP
+# Gemini（評分、媒體文字提取）走 google-genai：gemini-3.x 只在 Vertex AI 的 global
+# 區域提供，舊的 vertexai.generative_models 無法只讓單一模型走 global。
+# gemini-embedding-001 仍走 google-cloud-aiplatform（us-central1）。
+# OCR / ASR 由 Gemini 多模態直接處理，不需要 Vision AI 與 Speech-to-Text。
+google-genai==2.28.0
+google-cloud-aiplatform==1.91.0
+google-cloud-storage==2.19.0
+google-cloud-tasks==2.16.3

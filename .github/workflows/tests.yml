@@ -1,0 +1,39 @@
+# Runs the test suite on every pull request to main, on every push to main, and on demand
+# from the Actions tab. The runner has no Google Cloud credentials, so tests marked
+# requires_gcp (the live Vertex AI checks) are skipped here -- see tests/conftest.py.
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # A GitHub runner is not a GCE VM: skip google-auth's metadata-server probe so the
+      # credential check in tests/conftest.py fails fast instead of waiting on timeouts.
+      NO_GCE_CHECK: "true"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"  # matches the Dockerfile base image
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: python -m pytest -v -rs
